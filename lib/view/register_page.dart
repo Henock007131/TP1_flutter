@@ -19,135 +19,143 @@ class _RegisterPageState extends State<RegisterPage> {
   @override
   Widget build(BuildContext context) {
   return Scaffold(
-    body: Container(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            Color(0xFF26C318),
-            Color(0xFF0E8A12),
-          ],
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-        ),
-      ),
-      child: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(25),
-          child: Column(
-            children: [
-              // ----- ICON -----
-              Icon(Icons.person_add_alt_1,
-                  size: 90, color: Colors.white.withOpacity(0.9)),
-              const SizedBox(height: 15),
+    backgroundColor: const Color(0xFFF4F6FA),
+    body: Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
 
-              const Text(
-                "Inscription",
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 32,
-                  fontWeight: FontWeight.bold,
-                ),
+            // --------- ICON TOP ---------
+            Container(
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                color: Colors.blue.shade50,
+                shape: BoxShape.circle,
               ),
+              child: const Icon(Icons.person_add_alt_1,
+                  size: 70, color: Colors.blue),
+            ),
 
-              const SizedBox(height: 30),
+            const SizedBox(height: 20),
 
-              // ----- FORM CARD -----
-              Container(
-                padding: const EdgeInsets.all(25),
-                decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.15),
-                  borderRadius: BorderRadius.circular(25),
-                  border: Border.all(
-                      color: Colors.white.withOpacity(0.3), width: 1.2),
-                  boxShadow: [
-                    BoxShadow(
-                      blurRadius: 20,
-                      color: Colors.black.withOpacity(0.1),
-                    )
-                  ],
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
+            const Text(
+              "Créer un compte",
+              style: TextStyle(
+                color: Colors.black87,
+                fontSize: 30,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
 
-                    // ----- NAME -----
-                    const Text(
-                      "Nom complet",
-                      style: TextStyle(color: Colors.white, fontSize: 15),
+            const SizedBox(height: 35),
+
+            // --------- WHITE CARD ---------
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(25),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+                boxShadow: [
+                  BoxShadow(
+                    blurRadius: 18,
+                    spreadRadius: 2,
+                    offset: const Offset(0, 6),
+                    color: Colors.black12.withOpacity(0.05),
+                  )
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+
+                  // ------ NAME ------
+                  const Text(
+                    "Nom complet",
+                    style: TextStyle(
+                      color: Colors.black54,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w500,
                     ),
-                    const SizedBox(height: 8),
+                  ),
+                  const SizedBox(height: 8),
+                  _cleanField(
+                    controller: _nameController,
+                    hint: "Ex: Divine Ngasa",
+                    icon: Icons.person_outline,
+                  ),
 
-                    _glassField(
-                      controller: _nameController,
-                      hint: "Votre nom",
-                      icon: Icons.person,
+                  const SizedBox(height: 20),
+
+                  // ------ EMAIL ------
+                  const Text(
+                    "Adresse email",
+                    style: TextStyle(
+                      color: Colors.black54,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w500,
                     ),
+                  ),
+                  const SizedBox(height: 8),
+                  _cleanField(
+                    controller: _emailController,
+                    hint: "email@example.com",
+                    icon: Icons.email_outlined,
+                    keyboard: TextInputType.emailAddress,
+                  ),
 
-                    const SizedBox(height: 20),
+                  const SizedBox(height: 20),
 
-                    // ----- EMAIL -----
-                    const Text(
-                      "Adresse email",
-                      style: TextStyle(color: Colors.white, fontSize: 15),
+                  // ------ PASSWORD ------
+                  const Text(
+                    "Mot de passe",
+                    style: TextStyle(
+                      color: Colors.black54,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w500,
                     ),
-                    const SizedBox(height: 8),
+                  ),
+                  const SizedBox(height: 8),
+                  _cleanField(
+                    controller: _passwordController,
+                    hint: "••••••••••",
+                    icon: Icons.lock_outline,
+                    obscure: true,
+                  ),
 
-                    _glassField(
-                      controller: _emailController,
-                      hint: "email@example.com",
-                      icon: Icons.email,
-                      keyboard: TextInputType.emailAddress,
-                    ),
+                  const SizedBox(height: 30),
 
-                    const SizedBox(height: 20),
-
-                    // ----- PASSWORD -----
-                    const Text(
-                      "Mot de passe",
-                      style: TextStyle(color: Colors.white, fontSize: 15),
-                    ),
-                    const SizedBox(height: 8),
-
-                    _glassField(
-                      controller: _passwordController,
-                      hint: "••••••••",
-                      icon: Icons.lock,
-                      obscure: true,
-                    ),
-
-                    const SizedBox(height: 25),
-
-                    // ----- REGISTER BUTTON -----
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: _register,
-                        style: ElevatedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 15),
-                          backgroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(15),
-                          ),
+                  // ------ REGISTER BUTTON ------
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: _register,
+                      style: ElevatedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        backgroundColor: Colors.blue,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
                         ),
-                        child: _isLoading
-                            ? const CircularProgressIndicator(
-                                color: Colors.green,
-                              )
-                            : const Text(
-                                "S'INSCRIRE",
-                                style: TextStyle(
-                                  color: Colors.green,
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
+                        elevation: 3,
                       ),
+                      child: _isLoading
+                          ? const CircularProgressIndicator(color: Colors.white)
+                          : const Text(
+                              "Créer le compte",
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 17,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     ),
@@ -155,8 +163,10 @@ class _RegisterPageState extends State<RegisterPage> {
 }
 
 
-/// ---------- WIDGET REUSABLE POUR LE STYLE GLASS ----------
-Widget _glassField({
+// ----------------------------------------------------------
+// --------- WIDGET TEXTFIELD CLEAN & MINIMAL ---------------
+// ----------------------------------------------------------
+Widget _cleanField({
   required TextEditingController controller,
   required String hint,
   required IconData icon,
@@ -165,25 +175,26 @@ Widget _glassField({
 }) {
   return Container(
     decoration: BoxDecoration(
-      color: Colors.white.withOpacity(0.2),
-      borderRadius: BorderRadius.circular(15),
+      color: const Color(0xFFF7F9FC),
+      borderRadius: BorderRadius.circular(12),
+      border: Border.all(color: Colors.grey.shade300),
     ),
     child: TextField(
       controller: controller,
       obscureText: obscure,
       keyboardType: keyboard,
-      style: const TextStyle(color: Colors.white),
       decoration: InputDecoration(
-        prefixIcon: Icon(icon, color: Colors.white),
+        prefixIcon: Icon(icon, color: Colors.blue),
         border: InputBorder.none,
         hintText: hint,
-        hintStyle: const TextStyle(color: Colors.white70),
+        hintStyle: const TextStyle(color: Colors.black38),
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 15, vertical: 14),
       ),
     ),
   );
 }
+
 
 
   void _register() async {

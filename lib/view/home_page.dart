@@ -10,162 +10,144 @@ class HomePage extends StatelessWidget {
   final user = FirebaseAuth.instance.currentUser;
 
   return Scaffold(
-    backgroundColor: const Color(0xFF0D0D0D),
-    appBar: AppBar(
-      backgroundColor: Colors.black,
-      elevation: 0,
-      centerTitle: true,
-      title: const Text(
-        "Dashboard",
-        style: TextStyle(
-          color: Colors.cyanAccent,
-          fontSize: 24,
-          fontWeight: FontWeight.bold,
-          letterSpacing: 1,
-        ),
-      ),
-      actions: [
-        IconButton(
-          icon: const Icon(Icons.logout, color: Colors.redAccent),
-          tooltip: "Déconnexion",
-          onPressed: () async {
-            await FirebaseAuth.instance.signOut();
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(builder: (_) => const LoginPage()),
-            );
-          },
-        )
-      ],
-    ),
+    backgroundColor: const Color(0xFF101018),
+    body: SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          children: [
 
-    body: Padding(
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        children: [
-
-          Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: Colors.grey[900],
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: Colors.cyanAccent.withOpacity(0.3)),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.cyanAccent.withOpacity(0.15),
-                  blurRadius: 20,
-                  spreadRadius: 1,
-                )
-              ],
-            ),
-            child: Row(
+            // ---- HEADER ----
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-               
-                const SizedBox(width: 20),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        user?.displayName ?? "Utilisateur",
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                     
-                    ],
+                Text(
+                  "Bienvenue 👋",
+                  style: TextStyle(
+                    color: Colors.white.withOpacity(0.9),
+                    fontSize: 26,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.5,
                   ),
+                ),
+
+                IconButton(
+                  onPressed: () async {
+                    await FirebaseAuth.instance.signOut();
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(builder: (_) => const LoginPage()),
+                    );
+                  },
+                  icon: const Icon(Icons.power_settings_new),
+                  color: Colors.redAccent,
+                  iconSize: 30,
                 )
               ],
             ),
-          ),
 
-          const SizedBox(height: 35),
+           
 
-          Expanded(
-            child: ListView(
-              children: [
-                _neonTile(
-                  icon: Icons.person,
-                  title: "Profil",
-                  neon: Colors.blueAccent,
-                  onTap: () {},
-                ),
-                _neonTile(
-                  icon: Icons.settings,
-                  title: "Paramètres",
-                  neon: Colors.purpleAccent,
-                  onTap: () {},
-                ),
-                _neonTile(
-                  icon: Icons.support_agent,
-                  title: "Support",
-                  neon: Colors.greenAccent,
-                  onTap: () {},
-                ),
-                _neonTile(
-                  icon: Icons.info_outline,
-                  title: "À propos",
-                  neon: Colors.orangeAccent,
-                  onTap: () {},
-                ),
-              ],
-            ),
-          ),
-        ],
+            const SizedBox(height: 35),
+
+            // ---- CARD GLASS ----
+           
+
+            const SizedBox(height: 35),
+
+            // ---- MENU ----
+            Expanded(
+              child: ListView(
+                children: [
+                  buildMenuTile(
+                    icon: Icons.person_rounded,
+                    title: "Profil",
+                    gradient: [Colors.blue, Colors.cyan],
+                    onTap: () {},
+                  ),
+                  buildMenuTile(
+                    icon: Icons.settings,
+                    title: "Paramètres",
+                    gradient: [Colors.purple, Colors.deepPurpleAccent],
+                    onTap: () {},
+                  ),
+                  buildMenuTile(
+                    icon: Icons.support_agent,
+                    title: "Support",
+                    gradient: [Colors.greenAccent, Colors.tealAccent],
+                    onTap: () {},
+                  ),
+                  buildMenuTile(
+                    icon: Icons.info_outline,
+                    title: "À propos",
+                    gradient: [Colors.orangeAccent, Colors.redAccent],
+                    onTap: () {},
+                  ),
+                ],
+              ),
+            )
+          ],
+        ),
       ),
     ),
   );
 }
 
-
-Widget _neonTile({
+// -------------------------------------------------------------
+//                MENU TILE STYLE PREMIUM
+// -------------------------------------------------------------
+Widget buildMenuTile({
   required IconData icon,
   required String title,
-  required Color neon,
+  required List<Color> gradient,
   required VoidCallback onTap,
 }) {
   return GestureDetector(
     onTap: onTap,
     child: Container(
-      margin: const EdgeInsets.only(bottom: 20),
-      padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 20),
+      margin: const EdgeInsets.only(bottom: 22),
+      padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 22),
       decoration: BoxDecoration(
-        color: Colors.black,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: neon.withOpacity(0.4), width: 1.3),
-        boxShadow: [
-          BoxShadow(
-            color: neon.withOpacity(0.15),
-            blurRadius: 12,
-            spreadRadius: 1,
-          )
-        ],
+        borderRadius: BorderRadius.circular(20),
+        gradient: LinearGradient(
+          colors: [
+            gradient[0].withOpacity(0.25),
+            gradient[1].withOpacity(0.10),
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        border: Border.all(color: gradient[0].withOpacity(0.3)),
       ),
       child: Row(
         children: [
-          Icon(icon, color: neon, size: 30),
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(colors: gradient),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Icon(icon, color: Colors.white, size: 26),
+          ),
           const SizedBox(width: 20),
           Expanded(
             child: Text(
               title,
-              style: TextStyle(
-                color: neon,
+              style: const TextStyle(
+                color: Colors.white,
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
-                letterSpacing: 0.5,
               ),
             ),
           ),
-          Icon(Icons.arrow_forward_ios, color: neon, size: 18),
+          Icon(Icons.arrow_forward_ios,
+              color: Colors.white.withOpacity(0.6), size: 18),
         ],
       ),
     ),
   );
 }
+
 
 
 }

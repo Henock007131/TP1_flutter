@@ -19,168 +19,198 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
   return Scaffold(
-    body: Container(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            Color(0xFF26C318),
-            Color(0xFF0E8A12),
-          ],
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-        ),
-      ),
-      child: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(25),
-          child: Column(
-            children: [
-              
-              // ----- LOGO -----
-              Icon(Icons.lock_outline,
-                  size: 90, color: Colors.white.withOpacity(0.9)),
-              const SizedBox(height: 20),
+    backgroundColor: const Color(0xFF0A0F1F),
+    body: Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
 
-              const Text(
-                "Connexion",
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 32,
-                  fontWeight: FontWeight.bold,
+            // ------------------ LOGO CERCLE FUTURISTE ------------------
+            Container(
+              padding: const EdgeInsets.all(25),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF2196F3), Color(0xFF42A5F5)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
                 ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.blueAccent.withOpacity(0.4),
+                    blurRadius: 25,
+                    spreadRadius: 3,
+                  )
+                ],
               ),
+              child: const Icon(Icons.lock, size: 70, color: Colors.white),
+            ),
 
-              const SizedBox(height: 30),
+            const SizedBox(height: 30),
 
-              // ----- FORM CONTAINER -----
-              Container(
-                padding: const EdgeInsets.all(25),
-                decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.15),
-                  borderRadius: BorderRadius.circular(25),
-                  border: Border.all(
-                      color: Colors.white.withOpacity(0.3), width: 1.2),
-                  boxShadow: [
-                    BoxShadow(
-                      blurRadius: 20,
-                      color: Colors.black.withOpacity(0.1),
-                    )
+            // ------------------ TITLE ------------------
+            const Text(
+              "Authentification",
+              style: TextStyle(
+                fontSize: 30,
+                color: Colors.white,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 1,
+              ),
+            ),
+
+            const SizedBox(height: 40),
+
+            // ------------------ FORM CONTAINER ------------------
+            Container(
+              padding: const EdgeInsets.all(25),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(22),
+                gradient: LinearGradient(
+                  colors: [
+                    Colors.white.withOpacity(0.06),
+                    Colors.white.withOpacity(0.02),
                   ],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
+                border: Border.all(
+                  color: Colors.blueAccent.withOpacity(0.3),
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.blueAccent.withOpacity(0.1),
+                    blurRadius: 20,
+                    offset: const Offset(0, 8),
+                  )
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
 
-                    // ----- EMAIL -----
-                    const Text(
-                      'Adresse email',
-                      style: TextStyle(color: Colors.white, fontSize: 15),
+                  // ------------------ EMAIL ------------------
+                  const Text(
+                    "Email",
+                    style: TextStyle(
+                      color: Colors.white70,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w500,
                     ),
-                    const SizedBox(height: 8),
+                  ),
+                  const SizedBox(height: 10),
 
-                    Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.2),
-                        borderRadius: BorderRadius.circular(15),
+                  Container(
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    child: TextField(
+                      controller: _emailController,
+                      keyboardType: TextInputType.emailAddress,
+                      style: const TextStyle(color: Colors.white),
+                      decoration: const InputDecoration(
+                        prefixIcon: Icon(Icons.email_outlined, color: Colors.white70),
+                        border: InputBorder.none,
+                        hintText: "example@mail.com",
+                        hintStyle: TextStyle(color: Colors.white54),
+                        contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 14),
                       ),
-                      child: TextField(
-                        controller: _emailController,
-                        keyboardType: TextInputType.emailAddress,
-                        style: const TextStyle(color: Colors.white),
-                        decoration: const InputDecoration(
-                          prefixIcon: Icon(Icons.email, color: Colors.white),
-                          border: InputBorder.none,
-                          hintText: "email@example.com",
-                          hintStyle: TextStyle(color: Colors.white70),
-                          contentPadding: EdgeInsets.symmetric(
-                              horizontal: 15, vertical: 14),
+                    ),
+                  ),
+
+                  const SizedBox(height: 25),
+
+                  // ------------------ PASSWORD ------------------
+                  const Text(
+                    "Mot de passe",
+                    style: TextStyle(
+                      color: Colors.white70,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+
+                  Container(
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(15),
+                    ),
+                    child: TextField(
+                      controller: _passwordController,
+                      obscureText: true,
+                      style: const TextStyle(color: Colors.white),
+                      decoration: const InputDecoration(
+                        prefixIcon: Icon(Icons.lock_outline, color: Colors.white70),
+                        border: InputBorder.none,
+                        hintText: "•••••••••••",
+                        hintStyle: TextStyle(color: Colors.white54),
+                        contentPadding: EdgeInsets.symmetric(horizontal: 15, vertical: 14),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 30),
+
+                  // ------------------ LOGIN BUTTON ------------------
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: _doLogin,
+                      style: ElevatedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        backgroundColor: const Color(0xFF2196F3),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(15),
                         ),
+                        elevation: 8,
+                        shadowColor: Colors.blueAccent,
                       ),
-                    ),
-
-                    const SizedBox(height: 20),
-
-                    // ----- PASSWORD -----
-                    const Text(
-                      'Mot de passe',
-                      style: TextStyle(color: Colors.white, fontSize: 15),
-                    ),
-                    const SizedBox(height: 8),
-
-                    Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.2),
-                        borderRadius: BorderRadius.circular(15),
-                      ),
-                      child: TextField(
-                        controller: _passwordController,
-                        obscureText: true,
-                        style: const TextStyle(color: Colors.white),
-                        decoration: const InputDecoration(
-                          prefixIcon: Icon(Icons.lock, color: Colors.white),
-                          border: InputBorder.none,
-                          hintText: "••••••••",
-                          hintStyle: TextStyle(color: Colors.white70),
-                          contentPadding: EdgeInsets.symmetric(
-                              horizontal: 15, vertical: 14),
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 25),
-
-                    // ----- BUTTON -----
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: _doLogin,
-                        style: ElevatedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 15),
-                          backgroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(15),
-                          ),
-                        ),
-                        child: _isLoading
-                            ? const CircularProgressIndicator(
-                                color: Colors.green,
-                              )
-                            : const Text(
-                                "SE CONNECTER",
-                                style: TextStyle(
-                                  color: Colors.green,
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                      child: _isLoading
+                          ? const CircularProgressIndicator(color: Colors.white)
+                          : const Text(
+                              "Se connecter",
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 1,
                               ),
-                      ),
+                            ),
                     ),
-                  ],
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 25),
+
+            // ------------------ LINK ------------------
+            TextButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => RegisterPage()),
+                );
+              },
+              child: const Text(
+                "Créer un compte",
+                style: TextStyle(
+                  color: Colors.blueAccent,
+                  fontSize: 14,
                 ),
               ),
-
-              const SizedBox(height: 25),
-
-              // ----- REGISTER LINK -----
-              TextButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => RegisterPage()),
-                  );
-                },
-                child: const Text(
-                  "Pas encore inscrit ? Créer un compte",
-                  style: TextStyle(color: Colors.white),
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     ),
   );
 }
+
 
 
   void _doLogin() async {
